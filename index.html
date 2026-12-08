@@ -460,42 +460,32 @@
             </div>
         </div>
 
-        <div class="flex items-center gap-2 mb-5 px-1">
-            <div id="ff-step-1" class="w-9 h-9 rounded-full bg-blue-600 flex items-center justify-center font-black shadow-lg shadow-blue-500/30">1</div>
-            <span class="text-sm font-extrabold text-white">Verify</span>
-            <div class="h-1 flex-1 rounded bg-slate-800"><div id="ff-progress" class="h-full w-0 rounded bg-blue-500 transition-all"></div></div>
-            <div id="ff-step-2" class="w-9 h-9 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center font-black">2</div>
-            <span class="text-sm font-extrabold text-slate-400">Select</span>
-            <div class="h-1 flex-1 rounded bg-slate-800"></div>
-            <div class="w-9 h-9 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center font-black">3</div>
-            <span class="text-sm font-extrabold text-slate-400">Pay</span>
-        </div>
+
 
         <div class="rounded-3xl border border-slate-800 bg-[#151722] p-5 sm:p-7 mb-6 shadow-xl">
-            <div class="flex items-center gap-3 mb-5">
-                <span class="w-10 h-10 rounded-xl bg-blue-500 text-white flex items-center justify-center font-black text-lg shadow-lg shadow-blue-500/30">1</span>
-                <h2 class="text-sm sm:text-base font-black tracking-[.16em] text-blue-300">VERIFY YOUR PLAYER ID</h2>
+            <div id="ff-id-entry">
+                <div class="flex items-center gap-3 mb-5">
+                    <span class="w-10 h-10 rounded-xl bg-blue-500 text-white flex items-center justify-center text-lg"><i class="fa-solid fa-id-card"></i></span>
+                    <div><h2 class="text-sm sm:text-base font-black tracking-[.16em] text-blue-300">ENTER YOUR PLAYER ID</h2><p class="text-xs text-slate-500 mt-1">Enter your Free Fire UID to continue</p></div>
+                </div>
+                <div class="flex gap-2 p-2 rounded-2xl bg-[#090d16] border border-slate-700 focus-within:border-blue-500">
+                    <input id="ff-player-id" inputmode="numeric" autocomplete="off" maxlength="15" placeholder="Enter your Player ID (UID)" class="min-w-0 flex-1 bg-transparent px-2 py-3 text-sm sm:text-lg text-white placeholder-slate-500 outline-none">
+                    <button type="button" id="ff-paste" class="shrink-0 rounded-xl bg-slate-800 hover:bg-slate-700 px-3 sm:px-4 text-xs sm:text-sm font-bold text-slate-200"><i class="fa-solid fa-copy mr-1"></i> Paste</button>
+                </div>
+                <p id="ff-uid-message" class="hidden text-xs mt-3" aria-live="polite"></p>
+                <button type="button" id="ff-verify" class="mt-4 w-full rounded-2xl bg-gradient-to-r from-blue-500 to-blue-600 py-4 text-base sm:text-lg font-black text-white shadow-lg"><i class="fa-solid fa-circle-check mr-2"></i> Continue</button>
+                <p class="text-[11px] text-slate-500 mt-3 text-center">Only the Player ID format is checked here; the game account name is not retrieved.</p>
             </div>
-            <div class="flex gap-2 p-2 rounded-2xl bg-[#090d16] border border-slate-700 focus-within:border-blue-500">
-                <input id="ff-player-id" inputmode="numeric" autocomplete="off" maxlength="15" placeholder="Enter your Player ID (UID)"
-                    class="min-w-0 flex-1 bg-transparent px-2 py-3 text-sm sm:text-lg text-white placeholder-slate-500 outline-none">
-                <button type="button" id="ff-paste" class="shrink-0 rounded-xl bg-slate-800 hover:bg-slate-700 px-3 sm:px-4 text-xs sm:text-sm font-bold text-slate-200">
-                    <i class="fa-solid fa-copy mr-1"></i> Paste
-                </button>
+            <div id="ff-inline-verified" class="hidden rounded-2xl border border-emerald-400/35 bg-gradient-to-r from-emerald-500/10 to-blue-500/10 p-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 shrink-0 rounded-full bg-emerald-500 text-emerald-950 flex items-center justify-center text-2xl"><i class="fa-solid fa-check"></i></div>
+                    <div class="min-w-0 flex-1 text-left"><div class="text-xs font-black tracking-widest text-emerald-300">PLAYER ID CONFIRMED</div><div class="text-lg font-black text-white mt-1">FREE FIRE PLAYER</div><div id="ff-inline-uid" class="text-sm text-slate-300 mt-1 break-all">ID: —</div></div>
+                    <button id="ff-change-id" type="button" class="shrink-0 rounded-xl bg-slate-800 border border-slate-700 px-3 py-2 text-xs font-bold text-slate-200"><i class="fa-solid fa-rotate mr-1"></i> Change</button>
+                </div>
             </div>
-            <p id="ff-uid-message" class="hidden text-xs mt-3"></p>
-            <button type="button" id="ff-verify" class="mt-4 w-full rounded-2xl bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-400 hover:to-blue-500 py-4 text-base sm:text-lg font-black text-white shadow-lg shadow-blue-600/25 active:scale-[.99] transition">
-                <i class="fa-solid fa-circle-check mr-2"></i> Verify
-            </button>
-            <p class="text-[11px] text-slate-500 mt-3 text-center">UID format is checked here. Official in-game account verification requires a Garena-supported verification service.</p>
         </div>
 
-        <div id="ff-package-panel" class="relative rounded-3xl border border-slate-800 bg-[#151722] p-5 sm:p-7 mb-6 shadow-xl opacity-75">
-            <div id="ff-package-lock" class="absolute inset-0 z-10 rounded-3xl bg-[#080c15]/85 backdrop-blur-[2px] flex flex-col items-center justify-center text-center p-6">
-                <span class="w-14 h-14 rounded-2xl bg-slate-800 border border-slate-600 flex items-center justify-center text-2xl text-amber-300 mb-3"><i class="fa-solid fa-lock"></i></span>
-                <strong class="text-white text-lg">Verify your Player ID first</strong>
-                <span class="text-slate-400 text-xs mt-2">Packages unlock after UID verification</span>
-            </div>
+        <div id="ff-package-panel" class="relative rounded-3xl border border-slate-800 bg-[#151722] p-5 sm:p-7 mb-6 shadow-xl">
             <div class="flex items-center gap-3 mb-5">
                 <span id="ff-package-step" class="w-10 h-10 rounded-xl bg-blue-500 text-white flex items-center justify-center font-black text-lg shadow-lg shadow-blue-500/30">2</span>
                 <div>
@@ -532,11 +522,11 @@
     <div id="ff-verified-modal" class="hidden fixed inset-0 z-[90] items-center justify-center px-5">
         <div class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
         <div class="relative w-full max-w-sm rounded-3xl border border-emerald-400/40 bg-[#111827] p-7 text-center shadow-[0_0_60px_rgba(16,185,129,.22)]">
-            <div class="mx-auto w-20 h-20 rounded-full bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center text-4xl text-emerald-400"><i class="fa-solid fa-circle-check"></i></div>
-            <div class="mt-5 text-[11px] tracking-[.3em] font-black text-emerald-300">SUCCESS</div>
-            <h3 class="text-3xl font-black text-white mt-2">ID VERIFIED</h3>
-            <p id="ff-verified-uid" class="text-sm text-slate-300 mt-2 break-all"></p>
-            <p class="text-xs text-slate-400 mt-3">UID format check passed. Please confirm this is your correct in-game Player ID.</p>
+            <div class="mx-auto w-24 h-24 rounded-full bg-emerald-500 flex items-center justify-center text-5xl text-white shadow-[0_0_45px_rgba(16,185,129,.35)]"><i class="fa-solid fa-user-check"></i></div>
+            <div class="mt-6 text-xs tracking-[.25em] font-black text-emerald-300">PLAYER ID CONFIRMED</div>
+            <h3 class="text-3xl font-black text-white mt-2">FREE FIRE PLAYER</h3>
+            <p id="ff-verified-uid" class="inline-flex mt-4 rounded-full border border-blue-400/30 bg-blue-500/15 px-5 py-3 text-base font-black tracking-wide text-blue-200 break-all"></p>
+            <p class="text-sm text-slate-400 mt-6">Your Player ID is ready. Choose your top-up package below.</p>
             <button id="ff-verified-close" type="button" class="mt-6 w-full rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 py-3 font-black text-white">Continue to Packages</button>
         </div>
     </div>
@@ -909,14 +899,12 @@
   grid.innerHTML=packages.map((p,i)=>`<article class="ff-package ${quantities[i]?'selected':''}">
     <div class="ff-art"><img src="${p[3]}" alt="${p[0]} package image" loading="lazy"></div>
     <div class="ff-package-name">${p[0]}</div><div class="ff-price">${money(p[1])}</div>
-    <div class="ff-qty"><button type="button" aria-label="Decrease ${p[0]}" data-i="${i}" data-d="-1" ${!verified?'disabled':''}>−</button><span>${quantities[i]}</span><button type="button" aria-label="Increase ${p[0]}" data-i="${i}" data-d="1" ${!verified?'disabled':''}>+</button></div>
+    <div class="ff-qty"><button type="button" aria-label="Decrease ${p[0]}" data-i="${i}" data-d="-1" >−</button><span>${quantities[i]}</span><button type="button" aria-label="Increase ${p[0]}" data-i="${i}" data-d="1" >+</button></div>
    </article>`).join('');
   grid.querySelectorAll('button[data-i]').forEach(b=>b.addEventListener('click',()=>{
-   if(!verified)return; const i=Number(b.dataset.i); quantities[i]=Math.max(0,Math.min(99,quantities[i]+Number(b.dataset.d)));
+   const i=Number(b.dataset.i); quantities[i]=Math.max(0,Math.min(99,quantities[i]+Number(b.dataset.d)));
    renderPackages(); updateSummary();
   }));
-  document.getElementById('ff-package-lock').classList.toggle('hidden',verified);
-  document.getElementById('ff-package-panel').classList.toggle('opacity-75',!verified);
  }
  function updateSummary(){
   const count=quantities.reduce((a,b)=>a+b,0), total=quantities.reduce((a,q,i)=>a+q*packages[i][1],0);
@@ -924,29 +912,35 @@
   document.getElementById('ff-item-count').textContent=count;
   document.getElementById('ff-total').textContent=money(total);
  }
+ // Keep the cart connected to the live package data (including admin-updated prices).
+ window.getZeekerCartItems=function(){
+  return packages.map((p,i)=>({name:p[0],price:Number(p[1])||0,qty:Number(quantities[i])||0}))
+   .filter(item=>item.qty>0)
+   .map(item=>({...item,line:item.price*item.qty}));
+ };
  document.getElementById('ff-verify').addEventListener('click',()=>{
   const input=document.getElementById('ff-player-id'), msg=document.getElementById('ff-uid-message'), uid=input.value.trim();
-  if(!/^\d{6,15}$/.test(uid)){
-   verified=false; renderPackages(); msg.textContent='Please enter a valid numeric Player ID (6–15 digits).'; msg.className='text-xs mt-3 text-red-400'; return;
-  }
-  verified=true; msg.textContent='ID VERIFIED — UID format accepted.'; msg.className='text-xs mt-3 font-bold text-emerald-300';
-  document.getElementById('ff-progress').style.width='50%';
-  document.getElementById('ff-step-2').classList.remove('bg-slate-800','text-slate-400');document.getElementById('ff-step-2').classList.add('bg-blue-600','text-white');
-  document.getElementById('ff-verified-uid').textContent='Player ID: '+uid;
-  const popup=document.getElementById('ff-verified-modal'); popup.classList.remove('hidden'); popup.classList.add('flex');
-  renderPackages();
- });
- document.getElementById('ff-player-id').addEventListener('input',()=>{
+  if(!/^\d{6,15}$/.test(uid)){verified=false;msg.textContent='Please enter a valid numeric Player ID (6–15 digits).';msg.className='text-xs mt-3 text-red-400';return;}
+  verified=true; msg.className='hidden text-xs mt-3';
+  document.getElementById('ff-verified-uid').textContent='ID: '+uid;
+  document.getElementById('ff-inline-uid').textContent='ID: '+uid;
+  const popup=document.getElementById('ff-verified-modal');popup.classList.remove('hidden');popup.classList.add('flex');
+});
+document.getElementById('ff-player-id').addEventListener('input',()=>{
   verified=false; quantities.fill(0); updateSummary(); renderPackages();
   document.getElementById('ff-uid-message').className='hidden text-xs mt-3';
-  document.getElementById('ff-progress').style.width='0%';
-  document.getElementById('ff-step-2').classList.add('bg-slate-800','text-slate-400');
-  document.getElementById('ff-step-2').classList.remove('bg-blue-600','text-white');
- });
- document.getElementById('ff-verified-close').addEventListener('click',()=>{
-  const popup=document.getElementById('ff-verified-modal'); popup.classList.add('hidden'); popup.classList.remove('flex');
- });
- document.getElementById('ff-paste').addEventListener('click',async()=>{
+});
+document.getElementById('ff-verified-close').addEventListener('click',()=>{
+  const popup=document.getElementById('ff-verified-modal');popup.classList.add('hidden');popup.classList.remove('flex');
+  document.getElementById('ff-id-entry').classList.add('hidden');
+  document.getElementById('ff-inline-verified').classList.remove('hidden');
+});
+document.getElementById('ff-change-id').addEventListener('click',()=>{
+  document.getElementById('ff-inline-verified').classList.add('hidden');
+  document.getElementById('ff-id-entry').classList.remove('hidden');
+  document.getElementById('ff-player-id').focus();
+});
+document.getElementById('ff-paste').addEventListener('click',async()=>{
   const input=document.getElementById('ff-player-id');
   try{input.value=await navigator.clipboard.readText();}catch(e){input.focus();document.getElementById('ff-uid-message').textContent='Clipboard access is unavailable. Please paste your UID into the box.';document.getElementById('ff-uid-message').className='text-xs mt-3 text-amber-300';}
  });
@@ -956,7 +950,7 @@
  }));
  document.getElementById('ff-checkout').addEventListener('click',()=>{
   const uid=document.getElementById('ff-player-id').value.trim();
-  if(!verified){document.getElementById('ff-uid-message').textContent='Verify your Player ID before selecting packages.';document.getElementById('ff-uid-message').className='text-xs mt-3 text-amber-300';return;}
+  if(!/^\d{6,15}$/.test(uid)){document.getElementById('ff-uid-message').textContent='Please enter a valid Player ID (6–15 digits) before checkout.';document.getElementById('ff-uid-message').className='text-xs mt-3 text-red-400';document.getElementById('ff-id-entry').classList.remove('hidden');document.getElementById('ff-inline-verified').classList.add('hidden');return;}
   const selected=packages.map((p,i)=>quantities[i]?`${p[0]} x ${quantities[i]} — ${money(p[1]*quantities[i])}`:null).filter(Boolean);
   if(!selected.length){alert('Please select at least one package.');return;}
   if(!payment){alert('Please select a payment method.');return;}
@@ -1337,6 +1331,140 @@ pricesUnsubscribe = onValue(ref(db,"packagePrices"), snapshot => {
   console.warn("Package price sync unavailable:",error);
 });
 renderMode();
+</script>
+
+
+<style>
+#ff-cart-fab{position:fixed;right:16px;bottom:22px;z-index:130;display:none;align-items:center;gap:12px;padding:12px 18px;border-radius:999px;background:linear-gradient(110deg,#2588f5,#1766d5);color:white;box-shadow:0 12px 38px #1675ee66;font-weight:900}
+#ff-cart-fab .cart-count{background:#22c55e;color:#052e1a;border-radius:99px;padding:2px 7px;font-size:12px}
+#ff-cart-overlay{position:fixed;inset:0;z-index:160;background:#000b;display:none;align-items:stretch;justify-content:flex-end}
+#ff-cart-overlay.open{display:flex}
+#ff-cart-drawer{width:min(100%,520px);height:100%;background:#151722;border-left:1px solid #303443;display:flex;flex-direction:column;box-shadow:-20px 0 60px #0008}
+#ff-cart-drawer .cart-head{padding:22px 24px;border-bottom:1px solid #303443;display:flex;justify-content:space-between;align-items:center}
+#ff-cart-drawer .cart-body{padding:20px 24px;overflow:auto;flex:1}
+#ff-cart-drawer .cart-foot{padding:20px 24px calc(22px + env(safe-area-inset-bottom));border-top:1px solid #303443;background:#1b2030}
+.ff-cart-row{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #303443}
+.ff-step{display:none}.ff-step.active{display:block}
+.ff-pay-choice{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:15px;border:1px solid #394153;border-radius:16px;background:#101827;margin:10px 0;font-weight:800}
+.ff-pay-choice.active{border:2px solid #3b82f6;background:#17283d}
+.ff-field{width:100%;padding:14px 15px;border:1px solid #394153;border-radius:14px;background:#090d16;color:white;margin-top:7px;outline:none}
+.ff-field:focus{border-color:#3b82f6}
+@media(max-width:520px){#ff-cart-drawer{width:100%}#ff-cart-fab{right:12px;bottom:18px}}
+</style>
+<button id="ff-cart-fab" type="button" aria-label="View cart">
+ <span class="cart-count" id="ff-cart-count">0</span><i class="fa-solid fa-cart-shopping"></i>
+ <span><span class="block text-[10px] tracking-widest">VIEW CART</span><span id="ff-cart-fab-total" class="text-lg">Rs. 0.00</span></span>
+</button>
+<div id="ff-cart-overlay" aria-hidden="true">
+ <section id="ff-cart-drawer" role="dialog" aria-modal="true" aria-label="Free Fire cart">
+  <header class="cart-head">
+   <h2 class="text-2xl font-black"><i class="fa-solid fa-bag-shopping text-blue-400 mr-2"></i>Your Cart</h2>
+   <button id="ff-cart-close" type="button" class="text-3xl text-slate-400" aria-label="Close cart">&times;</button>
+  </header>
+  <div class="cart-body">
+   <div id="ff-cart-items"></div>
+   <div id="ff-cart-empty" class="hidden text-center text-slate-400 py-10">Your cart is empty. Select a package first.</div>
+   <div id="ff-cart-step-payment" class="ff-step mt-7">
+    <h3 class="text-xl font-black mb-2">Payment Method</h3>
+    <p class="text-sm text-slate-400 mb-4">Choose your preferred payment option.</p>
+    <button class="ff-pay-choice" type="button" data-cart-payment="Visa / MasterCard"><span class="text-2xl">💳</span><span>VISA / MasterCard</span></button>
+    <button class="ff-pay-choice" type="button" data-cart-payment="EZ Wallet"><span class="text-2xl">📱</span><span>EZ Wallet</span></button>
+    <button class="ff-pay-choice" type="button" data-cart-payment="eZ Cash"><span class="text-2xl">💵</span><span>eZ Cash</span></button>
+    <p class="text-xs text-amber-300 mt-3">This sends an order request only. It does not process an online payment.</p>
+   </div>
+   <div id="ff-cart-step-details" class="ff-step mt-7">
+    <h3 class="text-xl font-black mb-2">Your Details</h3>
+    <p class="text-sm text-slate-400 mb-4">Enter your name and WhatsApp number so the store can contact you.</p>
+    <label class="block text-sm font-bold" for="ff-customer-name">Full Name</label>
+    <input id="ff-customer-name" class="ff-field" type="text" maxlength="80" autocomplete="name" placeholder="Enter your name">
+    <label class="block text-sm font-bold mt-4" for="ff-customer-phone">Your WhatsApp Number</label>
+    <input id="ff-customer-phone" class="ff-field" type="tel" inputmode="tel" maxlength="18" autocomplete="tel" placeholder="07XXXXXXXX or +947XXXXXXXX">
+    <p class="text-xs text-slate-400 mt-3">When you submit, WhatsApp will open with your order message addressed to ZEEKER STORE.</p>
+    <p id="ff-cart-error" class="text-sm text-red-400 mt-3" aria-live="polite"></p>
+   </div>
+  </div>
+  <footer class="cart-foot">
+   <div class="flex justify-between items-center gap-3 mb-4"><span class="text-slate-300">Total Amount</span><strong id="ff-cart-total" class="text-2xl text-blue-400">Rs. 0.00</strong></div>
+   <button id="ff-cart-next" type="button" class="w-full rounded-2xl bg-gradient-to-r from-blue-500 to-blue-700 py-4 font-black text-white text-lg">Checkout Now <i class="fa-solid fa-arrow-right ml-2"></i></button>
+   <button id="ff-cart-back" type="button" class="hidden w-full mt-2 rounded-xl border border-slate-600 py-3 font-bold text-slate-200">Back</button>
+  </footer>
+ </section>
+</div>
+<script>
+(function(){
+ const $=id=>document.getElementById(id);
+ const grid=$('ff-package-grid'), fab=$('ff-cart-fab'), overlay=$('ff-cart-overlay');
+ if(!grid||!fab||!overlay)return;
+ let stage=0, chosenPayment='';
+ const money=n=>'Rs. '+Number(n||0).toLocaleString('en-LK',{minimumFractionDigits:2,maximumFractionDigits:2});
+ // The original payment card is deliberately hidden until the cart checkout flow.
+ document.querySelectorAll('.ff-payment').forEach(b=>b.closest('.rounded-3xl')?.classList.add('hidden'));
+ // Remove the old immediate WhatsApp checkout handler; the new cart controls the order flow.
+ const oldCheckout=$('ff-checkout');
+ if(oldCheckout){const clean=oldCheckout.cloneNode(true);oldCheckout.replaceWith(clean);}
+ function readCart(){
+  // Read the original package/quantity state, not formatted text from the cards.
+  // This keeps prices accurate and prevents zero-value or stale quantities in the cart.
+  if(typeof window.getZeekerCartItems==='function') return window.getZeekerCartItems();
+  return [];
+ }
+ function update(){
+  const items=readCart(), count=items.reduce((a,x)=>a+x.qty,0), total=items.reduce((a,x)=>a+x.line,0);
+  fab.style.display=count?'flex':'none';
+  $('ff-cart-count').textContent=count;
+  $('ff-cart-fab-total').textContent=money(total);
+  $('ff-cart-total').textContent=money(total);
+  $('ff-cart-items').innerHTML=items.map(x=>`<div class="ff-cart-row"><div class="min-w-0"><div class="font-extrabold">${x.name}</div><div class="text-sm text-slate-400">${money(x.price)} × ${x.qty}</div></div><strong class="shrink-0">${money(x.line)}</strong></div>`).join('');
+  $('ff-cart-empty').classList.toggle('hidden',count>0);
+  $('ff-cart-next').disabled=count===0;
+  $('ff-cart-next').classList.toggle('opacity-40',count===0);
+ }
+ function showStage(n){
+  stage=n;
+  $('ff-cart-step-payment').classList.toggle('active',n===1);
+  $('ff-cart-step-details').classList.toggle('active',n===2);
+  $('ff-cart-next').textContent=n===0?'Checkout Now →':n===1?'Continue →':'Send Order via WhatsApp';
+  $('ff-cart-back').classList.toggle('hidden',n===0);
+  $('ff-cart-error').textContent='';
+ }
+ function openCart(){update();showStage(0);overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');}
+ function closeCart(){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');}
+ fab.addEventListener('click',openCart);
+ $('ff-cart-close').addEventListener('click',closeCart);
+ overlay.addEventListener('click',e=>{if(e.target===overlay)closeCart();});
+ document.querySelectorAll('[data-cart-payment]').forEach(b=>b.addEventListener('click',()=>{
+  chosenPayment=b.dataset.cartPayment;
+  document.querySelectorAll('[data-cart-payment]').forEach(x=>x.classList.toggle('active',x===b));
+ }));
+ $('ff-cart-back').addEventListener('click',()=>showStage(stage===2?1:0));
+ $('ff-cart-next').addEventListener('click',()=>{
+  const items=readCart();
+  if(!items.length){showStage(0);return;}
+  if(stage===0){showStage(1);return;}
+  if(stage===1){
+   if(!chosenPayment){$('ff-cart-error').textContent='Please choose a payment method.';return;}
+   showStage(2);return;
+  }
+  const name=$('ff-customer-name').value.trim();
+  const phone=$('ff-customer-phone').value.trim();
+  const normalized=phone.replace(/[^\d+]/g,'');
+  if(name.length<2){$('ff-cart-error').textContent='Please enter your name.';return;}
+  if(!/^\+?\d{9,15}$/.test(normalized)){$('ff-cart-error').textContent='Please enter a valid WhatsApp number.';return;}
+  const uid=$('ff-player-id')?.value.trim()||'Not provided';
+  const total=items.reduce((a,x)=>a+x.line,0);
+  const lines=items.map(x=>`${x.name} x ${x.qty} — ${money(x.line)}`).join('\n');
+  const message=`Hello ZEEKER STORE! I would like to place a Free Fire top-up order.\nPlayer UID: ${uid}\nCustomer name: ${name}\nCustomer WhatsApp: ${normalized}\n\n${lines}\n\nTotal: ${money(total)}\nPreferred payment: ${chosenPayment}\n\nPlease confirm my order and share the payment instructions.`;
+  window.open('https://wa.me/94785298593?text='+encodeURIComponent(message),'_blank','noopener');
+ });
+ // Package selection must remain available; UID validation is performed at checkout.
+ // Refresh the floating cart after every quantity-control interaction as well as DOM updates.
+ grid.addEventListener('click',e=>{
+  if(e.target.closest('.ff-qty button')) requestAnimationFrame(update);
+ });
+ const observer=new MutationObserver(update);
+ observer.observe(grid,{childList:true,subtree:true,characterData:true});
+ update();
+})();
 </script>
 
 </body>
